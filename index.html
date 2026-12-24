@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chúc Mừng Giáng Sinh 🎄</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
     <style>
         :root {
             --red: #d0021b;
@@ -24,12 +24,14 @@
             font-family: 'Quicksand', sans-serif;
             background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             background-attachment: fixed;
-            height: 100vh;
-            overflow: hidden;
+            min-height: 100vh;
+            min-height: 100svh;
+            overflow-x: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            padding: 76px 16px 32px;
             color: var(--snow);
             position: relative;
         }
@@ -56,9 +58,8 @@
         .card-container {
             position: relative;
             z-index: 20;
-            width: 90%;
-            max-width: 600px;
-            height: 400px;
+            width: min(94vw, 860px);
+            height: 470px;
             perspective: 1000px;
             cursor: pointer;
         }
@@ -95,6 +96,15 @@
             border: 5px solid var(--gold);
         }
 
+        .card-front::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(255, 226, 130, 0.65);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
         .card-back {
             background: linear-gradient(135deg, #e0eafc, #cfdef3);
             color: #2c3e50;
@@ -114,15 +124,30 @@
 
         h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 3rem;
+            font-size: clamp(2.4rem, 6vw, 3.6rem);
             margin-bottom: 10px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
+        .faith-label {
+            color: #ffe282;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
         .subtitle {
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
             font-weight: 600;
             letter-spacing: 2px;
+        }
+
+        .nativity {
+            margin-top: 20px;
+            font-size: 2rem;
+            letter-spacing: 8px;
+            filter: drop-shadow(0 0 10px rgba(255, 226, 130, 0.6));
         }
 
         .open-hint {
@@ -138,15 +163,16 @@
 
         /* Nội dung bên trong thẻ */
         .wishes {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 400px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            width: min(100%, 620px);
+            margin-top: 14px;
         }
 
         .wish-item {
             background: white;
-            padding: 15px;
+            padding: 11px;
             border-radius: 12px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             cursor: pointer;
@@ -160,16 +186,212 @@
         }
 
         .personal-msg {
-            margin-top: 25px;
+            margin-top: 16px;
             font-style: italic;
-            font-size: 1.1rem;
+            font-size: 1rem;
             color: var(--green);
             font-weight: 600;
         }
 
+        .card-back h2 {
+            color: #8b0000;
+        }
+
+        .close-card {
+            margin-top: 14px;
+            padding: 8px 16px;
+            background: rgba(139, 0, 0, 0.08);
+            color: #8b0000;
+            border: 1px solid rgba(139, 0, 0, 0.25);
+        }
+
+        .sleigh {
+            position: absolute;
+            z-index: 12;
+            top: 18px;
+            left: 0;
+            width: max-content;
+            white-space: nowrap;
+            pointer-events: none;
+            animation: sleighFlight 22s linear infinite;
+        }
+
+        .sleigh-team {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+        }
+
+        .reindeer {
+            position: relative;
+            display: inline-block;
+            font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+            animation: reindeerBounce 0.55s ease-in-out infinite alternate;
+        }
+
+        .reindeer:nth-child(2) { animation-delay: -0.15s; }
+        .reindeer:nth-child(3) { animation-delay: -0.3s; }
+
+        .rudolph::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            left: 1px;
+            top: 55%;
+            border-radius: 50%;
+            background: #ff2a2a;
+            box-shadow: 0 0 12px 5px rgba(255, 42, 42, 0.9);
+            animation: rudolphGlow 0.7s ease-in-out infinite alternate;
+        }
+
+        .santa {
+            display: inline-block;
+            margin-left: 7px;
+            font-size: clamp(2rem, 4.5vw, 2.8rem);
+            animation: santaBounce 0.7s ease-in-out infinite alternate;
+        }
+
+        .sleigh-line {
+            display: block;
+            width: 92px;
+            height: 8px;
+            margin: -3px 0 0 auto;
+            border-bottom: 3px solid #ffd76a;
+            border-radius: 50%;
+            transform: rotate(-4deg);
+        }
+
+        @keyframes sleighFlight {
+            from { transform: translateX(100vw); }
+            to { transform: translateX(-120%); }
+        }
+
+        @keyframes reindeerBounce {
+            from { transform: translateY(0) rotate(-2deg); }
+            to { transform: translateY(-7px) rotate(2deg); }
+        }
+
+        @keyframes santaBounce {
+            from { transform: translateY(1px) rotate(-3deg); }
+            to { transform: translateY(-5px) rotate(3deg); }
+        }
+
+        @keyframes rudolphGlow {
+            from { opacity: 0.55; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        .nativity-scene {
+            position: relative;
+            margin-top: 18px;
+            width: 210px;
+            height: 92px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            filter: drop-shadow(0 8px 12px rgba(92, 48, 0, 0.35));
+        }
+
+        .bethlehem-star {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            color: #fff5a8;
+            font-size: 1.7rem;
+            transform: translateX(-50%);
+            text-shadow: 0 0 14px #ffd95a, 0 0 28px rgba(255, 217, 90, 0.75);
+            animation: starPulse 1.4s ease-in-out infinite alternate;
+        }
+
+        .manger {
+            position: relative;
+            width: 116px;
+            height: 67px;
+            border: 5px solid #8a4b20;
+            border-top-width: 7px;
+            border-radius: 8px 8px 18px 18px;
+            background: linear-gradient(145deg, #c58b54 0 48%, #8a4b20 49% 53%, #d1a36a 54%);
+            box-shadow: inset 0 -7px 12px rgba(92, 48, 0, 0.28);
+        }
+
+        .manger::before,
+        .manger::after {
+            content: "";
+            position: absolute;
+            top: -34px;
+            width: 42px;
+            height: 42px;
+            border: 5px solid #8a4b20;
+            border-bottom: 0;
+            background: #f1d2a7;
+        }
+
+        .manger::before {
+            left: -5px;
+            transform: skewY(-25deg);
+            border-radius: 28px 5px 0 0;
+        }
+
+        .manger::after {
+            right: -5px;
+            transform: skewY(25deg);
+            border-radius: 5px 28px 0 0;
+        }
+
+        .mary, .jesus, .joseph {
+            position: absolute;
+            z-index: 2;
+            bottom: 8px;
+        }
+
+        .mary {
+            left: -42px;
+            font-size: 2.35rem;
+            transform: rotate(-4deg);
+        }
+
+        .joseph {
+            right: -43px;
+            font-size: 2.35rem;
+            transform: rotate(4deg);
+        }
+
+        .jesus {
+            left: 50%;
+            bottom: -1px;
+            width: 38px;
+            height: 26px;
+            transform: translateX(-50%);
+            border-radius: 50% 50% 45% 45%;
+            background: #f3e0c2;
+            border: 3px solid #fff7dc;
+            box-shadow: 0 0 18px 5px rgba(255, 245, 180, 0.85);
+            animation: jesusGlow 1.8s ease-in-out infinite alternate;
+        }
+
+        .jesus::before {
+            content: "👶";
+            position: absolute;
+            left: -4px;
+            bottom: -5px;
+            font-size: 2.15rem;
+        }
+
+        @keyframes starPulse {
+            from { transform: translateX(-50%) scale(0.88) rotate(-8deg); }
+            to { transform: translateX(-50%) scale(1.12) rotate(8deg); }
+        }
+
+        @keyframes jesusGlow {
+            from { box-shadow: 0 0 12px 3px rgba(255, 245, 180, 0.65); }
+            to { box-shadow: 0 0 24px 8px rgba(255, 245, 180, 1); }
+        }
+
         /* Điều khiển */
         .controls {
-            margin-top: 40px;
+            margin-top: 26px;
             z-index: 20;
             display: flex;
             gap: 15px;
@@ -250,10 +472,22 @@
             to { opacity: 1; }
         }
 
-        /* Responsive */
-        @media (max-width: 480px) {
-            h1 { font-size: 2rem; }
-            .card-container { height: 320px; }
+        @media (max-width: 560px) {
+            body { padding: 72px 12px 24px; }
+            .card-container { width: 100%; height: 460px; }
+            .card-face { padding: 24px; }
+            .wishes { grid-template-columns: 1fr; gap: 8px; }
+            .wish-item { padding: 9px 11px; }
+            .faith-label { font-size: 0.75rem; letter-spacing: 2px; }
+            .subtitle { letter-spacing: 1px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
@@ -261,22 +495,41 @@
 
     <!-- Hiệu ứng đèn chooyer -->
     <div class="lights" id="lights"></div>
+    <div class="sleigh" aria-label="Ông già Noel đang bay cùng đoàn tuần lộc">
+        <div class="sleigh-team" aria-hidden="true">
+            <span class="reindeer rudolph">🦌</span>
+            <span class="reindeer">🦌</span>
+            <span class="reindeer">🦌</span>
+            <span class="santa">🎅🛷</span>
+        </div>
+        <span class="sleigh-line" aria-hidden="true"></span>
+    </div>
 
     <!-- Container thẻ -->
     <div class="card-container" id="cardContainer">
         <div class="card" id="card">
             <div class="card-face card-front" onclick="toggleCard()">
+                <div class="faith-label">✝ MỪNG CHÚA GIÁNG SINH ✝</div>
                 <h1>🎄 GIÁNG SINH 🎄</h1>
-                <div class="subtitle">Chúc Mừng Giáng Sinh</div>
+                <div class="subtitle">Bình an của Chúa Kitô đến với mọi nhà</div>
+                <div class="nativity-scene" aria-label="Cảnh Chúa Giêsu Hài Đồng trong máng cỏ Bethlehem">
+                    <span class="bethlehem-star" aria-hidden="true">✦</span>
+                    <span class="mary" aria-hidden="true">👩🏻</span>
+                    <div class="manger" aria-hidden="true">
+                        <span class="jesus"></span>
+                    </div>
+                    <span class="joseph" aria-hidden="true">👨🏻</span>
+                </div>
                 <div class="open-hint">Bấm để mở thẻ chúc ➡️</div>
             </div>
             <div class="card-face card-back">
-                <h2>🎁 Thông điệp mùa đông</h2>
+                <h2>✝ Bình an và hy vọng</h2>
                 <div class="wishes" id="wishesList"></div>
                 <div class="personal-msg">
                     Chúc <span id="nameDisplay">Bạn</span> và gia đình<br>
-                    một mùa Giáng Sinh ấm áp, tràn đầy niềm vui!
+                    một mùa Giáng Sinh an lành, tràn đầy hồng ân!
                 </div>
+                <button type="button" class="close-card" onclick="toggleCard()">Đóng thẻ</button>
             </div>
         </div>
     </div>
@@ -331,10 +584,10 @@
 
         // --- 4. Thông điệp trong món quà ---
         const wishes = [
-            "🎄 Chúc bạn mùa Giáng Sinh ấm áp và tràn đầy niềm vui!",
-            "🌟 Chúc sức khỏe dồi dào và may mắn suốt năm mới!",
-            "💖 Chúc gia đình bạn hạnh phúc, ấm áp !",
-            "🎁 Chúc được nhiều món quà đáng yêu trong mùa lễ hội này!"
+            "⭐ Cầu chúc ánh sao Bethlehem soi đường bạn.",
+            "🕊️ Xin Chúa ban bình an và niềm hy vọng.",
+            "🙏 Chúc gia đình luôn yêu thương, hiệp nhất.",
+            "🎁 Mừng Chúa Giáng Sinh, chúc bạn đầy hồng ân!"
         ];
 
         function renderWishes() {
