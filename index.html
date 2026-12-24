@@ -282,11 +282,11 @@
     </div>
 
     <!-- Điều khiển -->
-    <div class="controls">
+    <form class="controls" id="nameForm">
         <input type="text" id="nameInput" placeholder="Nhập tên của bạn...">
-        <button class="btn-name" onclick="updateName()">Cập nhật tên</button>
-        <button class="btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Bật nhạc</button>
-    </div>
+        <button type="submit" class="btn-name">Cập nhật tên</button>
+        <button type="button" class="btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Bật nhạc</button>
+    </form>
 
     <script>
         // --- 1. Tuyết rơi ---
@@ -358,10 +358,10 @@
             } else {
                 display.textContent = 'Bạn';
             }
+            renderWishes();
             const card = document.getElementById('card');
             isOpen = true;
             card.classList.add('open');
-            // Đóng input sau khi cập nhật
             input.blur();
         }
 
@@ -410,16 +410,25 @@
         }
 
         // Khởi tạo
-        window.onload = () => {
+        function init() {
             createSnow();
             createLights();
             renderWishes();
-            document.getElementById('nameInput').addEventListener('keydown', (event) => {
-                if (event.key === 'Enter') {
-                    updateName();
-                }
+            document.getElementById('nameForm').addEventListener('submit', (event) => {
+                event.preventDefault();
+                updateName();
             });
-        };
+            document.getElementById('nameInput').addEventListener('input', () => {
+                const name = document.getElementById('nameInput').value.trim();
+                document.getElementById('nameDisplay').textContent = name || 'Bạn';
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
     </script>
 </body>
 </html>
