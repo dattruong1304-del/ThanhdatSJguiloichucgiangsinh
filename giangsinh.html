@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chúc Mừng Giáng Sinh 🎄</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
     <style>
         :root {
             --red: #d0021b;
@@ -195,6 +195,14 @@
 
         .card-back h2 {
             color: #8b0000;
+        }
+
+        .close-card {
+            margin-top: 14px;
+            padding: 8px 16px;
+            background: rgba(139, 0, 0, 0.08);
+            color: #8b0000;
+            border: 1px solid rgba(139, 0, 0, 0.25);
         }
 
         .sleigh {
@@ -521,6 +529,7 @@
                     Chúc <span id="nameDisplay">Bạn</span> và gia đình<br>
                     một mùa Giáng Sinh an lành, tràn đầy hồng ân!
                 </div>
+                <button type="button" class="close-card" onclick="toggleCard()">Đóng thẻ</button>
             </div>
         </div>
     </div>
