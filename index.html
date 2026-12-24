@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Giáng Sinh 🎄</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #d0021b;
+            --green: #0b5517;
+            --gold: #f2b804;
+            --snow: #ffffff;
+            --night: #0a192f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            background-attachment: fixed;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--snow);
+            position: relative;
+        }
+
+        /* Tuyết rơi */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Thẻ chúc */
+        .card-container {
+            position: relative;
+            z-index: 20;
+            width: 90%;
+            max-width: 600px;
+            height: 400px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .card.open {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, var(--red), #8b0000);
+            border: 5px solid var(--gold);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            color: #2c3e50;
+            transform: rotateY(180deg);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .open-hint {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Nội dung bên trong thẻ */
+        .wishes {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+        }
+
+        .wish-item {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+            border-left: 5px solid var(--red);
+        }
+
+        .wish-item:hover {
+            transform: translateX(10px);
+            background: #f8f9fa;
+        }
+
+        .personal-msg {
+            margin-top: 25px;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        /* Điều khiển */
+        .controls {
+            margin-top: 40px;
+            z-index: 20;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-music {
+            background: var(--gold);
+            color: #2c3e50;
+        }
+
+        .btn-music.playing {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-name {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        input {
+            padding: 12px 16px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            font-family: 'Quicksand', sans-serif;
+            width: 200px;
+            max-width: 80%;
+        }
+
+        #nameDisplay {
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* Nháy đè */
+        .lights {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .light {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: blinkLight 2s infinite alternate;
+        }
+
+        @keyframes blinkLight {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .card-container { height: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hiệu ứng đèn chooyer -->
+    <div class="lights" id="lights"></div>
+
+    <!-- Container thẻ -->
+    <div class="card-container" id="cardContainer">
+        <div class="card" id="card">
+            <div class="card-face card-front" onclick="toggleCard()">
+                <h1>🎄 GIÁNG SINH 🎄</h1>
+                <div class="subtitle">Chúc Mừng Giáng Sinh</div>
+                <div class="open-hint">Bấm để mở thẻ chúc ➡️</div>
+            </div>
+            <div class="card-face card-back">
+                <h2>🎁 Thông điệp mùa đông</h2>
+                <div class="wishes" id="wishesList"></div>
+                <div class="personal-msg">
+                    Chúc <span id="nameDisplay">Bạn</span> và gia đình<br>
+                    một mùa Giáng Sinh ấm áp, tràn đầy niềm vui!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Điều khiển -->
+    <div class="controls">
+        <input type="text" id="nameInput" placeholder="Nhập tên của bạn...">
+        <button class="btn-name" onclick="updateName()">Cập nhật tên</button>
+        <button class="btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Bật nhạc</button>
+    </div>
+
+    <script>
+        // --- 1. Tuyết rơi ---
+        function createSnow() {
+            const snowCount = 60;
+            for (let i = 0; i < snowCount; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                const size = Math.random() * 6 + 2 + 'px';
+                flake.style.width = size;
+                flake.style.height = size;
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(flake);
+            }
+        }
+
+        // --- 2. Đèn nháy trang trí -->
+        function createLights() {
+            const container = document.getElementById('lights');
+            const colors = ['#ff0000', '#00ff00', '#ffff00', '#ff00ff', '#00ffff', '#ffa500'];
+            for (let i = 0; i < 40; i++) {
+                const light = document.createElement('div');
+                light.className = 'light';
+                light.style.left = Math.random() * 100 + 'vw';
+                light.style.top = Math.random() * 100 + 'vh';
+                light.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                light.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                light.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(light);
+            }
+        }
+
+        // --- 3. Xử lý thẻ ---
+        let isOpen = false;
+        function toggleCard() {
+            const card = document.getElementById('card');
+            isOpen = !isOpen;
+            card.classList.toggle('open', isOpen);
+        }
+
+        // --- 4. Thông điệp trong món quà ---
+        const wishes = [
+            "🎄 Chúc bạn mùa Giáng Sinh ấm áp và tràn đầy niềm vui!",
+            "🌟 Chúc sức khỏe dồi dào và may mắn suốt năm mới!",
+            "💖 Chúc gia đình bạn hạnh phúc, ấm áp !",
+            "🎁 Chúc được nhiều món quà đáng yêu trong mùa lễ hội này!"
+        ];
+
+        function renderWishes() {
+            const list = document.getElementById('wishesList');
+            list.innerHTML = wishes.map((w, i) => `
+                <div class="wish-item" onclick="showWish(${i})">${w}</div>
+            `).join('');
+        }
+
+        // --- 4b. Hiển thị lời chúc ---
+        function showWish(idx) {
+            alert(wishes[idx]);
+        }
+
+        // --- 5. Cập nhật tên ---
+        function updateName() {
+            const input = document.getElementById('nameInput');
+            const display = document.getElementById('nameDisplay');
+            if (input.value.trim()) {
+                display.textContent = input.value.trim();
+            } else {
+                display.textContent = 'Bạn';
+            }
+            // Đóng input sau khi cập nhật
+            input.blur();
+        }
+
+        // --- 6. Nhạc (dùng file mp3 thật) ---
+        let audio = null;
+        let isPlaying = false;
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (!audio) {
+                // ⚠️ THAY LINK NHẠC THẬT VÀO ĐÂY (ví dụ file .mp3 của bạn)
+                audio = new Audio('José Feliciano - Feliz Navidad (Lyrics) - 7clouds.mp3');
+                audio.loop = true;
+                audio.volume = 0.5;
+                audio.preload = 'auto';
+
+                audio.addEventListener('error', () => {
+                    alert('Không tìm thấy file nhạc mp3. Hãy đặt file cùng thư mục với giangsinh.html hoặc sửa tên file trong mã nguồn.');
+                    isPlaying = false;
+                    btn.textContent = '🎵 Bật nhạc';
+                    btn.classList.remove('playing');
+                });
+            }
+
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                btn.textContent = '🎵 Bật nhạc';
+                btn.classList.remove('playing');
+            } else {
+                const playPromise = audio.play();
+                if (playPromise) {
+                    playPromise.then(() => {
+                        isPlaying = true;
+                        btn.textContent = '🔇 Tắt nhạc';
+                        btn.classList.add('playing');
+                    }).catch(error => {
+                        isPlaying = false;
+                        btn.textContent = '🎵 Bật nhạc';
+                        btn.classList.remove('playing');
+                        console.error('Không thể phát nhạc:', error);
+                        alert('Không thể phát nhạc. Hãy nhấn lại nút hoặc kiểm tra file mp3.');
+                    });
+                }
+            }
+        }
+
+        // Khởi tạo
+        window.onload = () => {
+            createSnow();
+            createLights();
+            renderWishes();
+        };
+    </script>
+</body>
+</html>
