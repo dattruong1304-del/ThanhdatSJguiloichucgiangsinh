@@ -200,19 +200,185 @@
         .sleigh {
             position: absolute;
             z-index: 12;
-            top: 28px;
+            top: 18px;
             left: 0;
             width: max-content;
             white-space: nowrap;
-            font-size: clamp(1.7rem, 4vw, 2.6rem);
-            filter: drop-shadow(0 0 10px rgba(255, 226, 130, 0.8));
             pointer-events: none;
             animation: sleighFlight 22s linear infinite;
+        }
+
+        .sleigh-team {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+        }
+
+        .reindeer {
+            position: relative;
+            display: inline-block;
+            font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+            animation: reindeerBounce 0.55s ease-in-out infinite alternate;
+        }
+
+        .reindeer:nth-child(2) { animation-delay: -0.15s; }
+        .reindeer:nth-child(3) { animation-delay: -0.3s; }
+
+        .rudolph::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            left: 1px;
+            top: 55%;
+            border-radius: 50%;
+            background: #ff2a2a;
+            box-shadow: 0 0 12px 5px rgba(255, 42, 42, 0.9);
+            animation: rudolphGlow 0.7s ease-in-out infinite alternate;
+        }
+
+        .santa {
+            display: inline-block;
+            margin-left: 7px;
+            font-size: clamp(2rem, 4.5vw, 2.8rem);
+            animation: santaBounce 0.7s ease-in-out infinite alternate;
+        }
+
+        .sleigh-line {
+            display: block;
+            width: 92px;
+            height: 8px;
+            margin: -3px 0 0 auto;
+            border-bottom: 3px solid #ffd76a;
+            border-radius: 50%;
+            transform: rotate(-4deg);
         }
 
         @keyframes sleighFlight {
             from { transform: translateX(100vw); }
             to { transform: translateX(-120%); }
+        }
+
+        @keyframes reindeerBounce {
+            from { transform: translateY(0) rotate(-2deg); }
+            to { transform: translateY(-7px) rotate(2deg); }
+        }
+
+        @keyframes santaBounce {
+            from { transform: translateY(1px) rotate(-3deg); }
+            to { transform: translateY(-5px) rotate(3deg); }
+        }
+
+        @keyframes rudolphGlow {
+            from { opacity: 0.55; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        .nativity-scene {
+            position: relative;
+            margin-top: 18px;
+            width: 210px;
+            height: 92px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            filter: drop-shadow(0 8px 12px rgba(92, 48, 0, 0.35));
+        }
+
+        .bethlehem-star {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            color: #fff5a8;
+            font-size: 1.7rem;
+            transform: translateX(-50%);
+            text-shadow: 0 0 14px #ffd95a, 0 0 28px rgba(255, 217, 90, 0.75);
+            animation: starPulse 1.4s ease-in-out infinite alternate;
+        }
+
+        .manger {
+            position: relative;
+            width: 116px;
+            height: 67px;
+            border: 5px solid #8a4b20;
+            border-top-width: 7px;
+            border-radius: 8px 8px 18px 18px;
+            background: linear-gradient(145deg, #c58b54 0 48%, #8a4b20 49% 53%, #d1a36a 54%);
+            box-shadow: inset 0 -7px 12px rgba(92, 48, 0, 0.28);
+        }
+
+        .manger::before,
+        .manger::after {
+            content: "";
+            position: absolute;
+            top: -34px;
+            width: 42px;
+            height: 42px;
+            border: 5px solid #8a4b20;
+            border-bottom: 0;
+            background: #f1d2a7;
+        }
+
+        .manger::before {
+            left: -5px;
+            transform: skewY(-25deg);
+            border-radius: 28px 5px 0 0;
+        }
+
+        .manger::after {
+            right: -5px;
+            transform: skewY(25deg);
+            border-radius: 5px 28px 0 0;
+        }
+
+        .mary, .jesus, .joseph {
+            position: absolute;
+            z-index: 2;
+            bottom: 8px;
+        }
+
+        .mary {
+            left: -42px;
+            font-size: 2.35rem;
+            transform: rotate(-4deg);
+        }
+
+        .joseph {
+            right: -43px;
+            font-size: 2.35rem;
+            transform: rotate(4deg);
+        }
+
+        .jesus {
+            left: 50%;
+            bottom: -1px;
+            width: 38px;
+            height: 26px;
+            transform: translateX(-50%);
+            border-radius: 50% 50% 45% 45%;
+            background: #f3e0c2;
+            border: 3px solid #fff7dc;
+            box-shadow: 0 0 18px 5px rgba(255, 245, 180, 0.85);
+            animation: jesusGlow 1.8s ease-in-out infinite alternate;
+        }
+
+        .jesus::before {
+            content: "👶";
+            position: absolute;
+            left: -4px;
+            bottom: -5px;
+            font-size: 2.15rem;
+        }
+
+        @keyframes starPulse {
+            from { transform: translateX(-50%) scale(0.88) rotate(-8deg); }
+            to { transform: translateX(-50%) scale(1.12) rotate(8deg); }
+        }
+
+        @keyframes jesusGlow {
+            from { box-shadow: 0 0 12px 3px rgba(255, 245, 180, 0.65); }
+            to { box-shadow: 0 0 24px 8px rgba(255, 245, 180, 1); }
         }
 
         /* Điều khiển */
@@ -321,7 +487,15 @@
 
     <!-- Hiệu ứng đèn chooyer -->
     <div class="lights" id="lights"></div>
-    <div class="sleigh" aria-hidden="true">🦌🔴 🦌 🦌 🛷 🎅</div>
+    <div class="sleigh" aria-label="Ông già Noel đang bay cùng đoàn tuần lộc">
+        <div class="sleigh-team" aria-hidden="true">
+            <span class="reindeer rudolph">🦌</span>
+            <span class="reindeer">🦌</span>
+            <span class="reindeer">🦌</span>
+            <span class="santa">🎅🛷</span>
+        </div>
+        <span class="sleigh-line" aria-hidden="true"></span>
+    </div>
 
     <!-- Container thẻ -->
     <div class="card-container" id="cardContainer">
@@ -330,7 +504,14 @@
                 <div class="faith-label">✝ MỪNG CHÚA GIÁNG SINH ✝</div>
                 <h1>🎄 GIÁNG SINH 🎄</h1>
                 <div class="subtitle">Bình an của Chúa Kitô đến với mọi nhà</div>
-                <div class="nativity" aria-label="Ngôi sao Bethlehem, Chúa Hài Đồng và chim bồ câu">⭐ 👶🏻 🕊️</div>
+                <div class="nativity-scene" aria-label="Cảnh Chúa Giêsu Hài Đồng trong máng cỏ Bethlehem">
+                    <span class="bethlehem-star" aria-hidden="true">✦</span>
+                    <span class="mary" aria-hidden="true">👩🏻</span>
+                    <div class="manger" aria-hidden="true">
+                        <span class="jesus"></span>
+                    </div>
+                    <span class="joseph" aria-hidden="true">👨🏻</span>
+                </div>
                 <div class="open-hint">Bấm để mở thẻ chúc ➡️</div>
             </div>
             <div class="card-face card-back">
