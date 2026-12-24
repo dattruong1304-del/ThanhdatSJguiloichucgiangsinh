@@ -349,6 +349,9 @@
             } else {
                 display.textContent = 'Bạn';
             }
+            const card = document.getElementById('card');
+            isOpen = true;
+            card.classList.add('open');
             // Đóng input sau khi cập nhật
             input.blur();
         }
@@ -402,6 +405,11 @@
             createSnow();
             createLights();
             renderWishes();
+            document.getElementById('nameInput').addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    updateName();
+                }
+            });
         };
     </script>
 </body>
